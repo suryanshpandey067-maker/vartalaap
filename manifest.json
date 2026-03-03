@@ -1,0 +1,8 @@
+{
+  "name": "Family Chat",
+  "short_name": "Chat",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e5ddd5",
+  "theme_color": "#075e54"
+}

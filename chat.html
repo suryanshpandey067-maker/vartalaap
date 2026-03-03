@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Family Chat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.json">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.0.1/socket.io.js"></script>
+
+<style>
+body {font-family: Arial; margin:0; background:#e5ddd5;}
+header {background:#075e54; color:white; padding:15px; text-align:center;}
+#chat {height:70vh; overflow-y:auto; padding:10px;}
+.msg {background:white; padding:8px; border-radius:10px; margin:5px;}
+footer {position:fixed; bottom:0; width:100%; display:flex;}
+input {flex:1; padding:10px;}
+button {background:#25d366; border:none; padding:10px; color:white;}
+</style>
+</head>
+
+<body>
+
+<header>Family Chat</header>
+
+<div id="chat">
+{% for msg in messages %}
+<div class="msg">{{ msg.content }}</div>
+{% endfor %}
+</div>
+
+<footer>
+<input id="message" placeholder="Type message">
+<button onclick="sendMessage()">Send</button>
+</footer>
+
+<script>
+var socket = io();
+var username = "{{ username }}";
+
+function sendMessage() {
+    var message = document.getElementById("message").value;
+    socket.send(username + ": " + message);
+    document.getElementById("message").value = "";
+}
+
+socket.on('message', function(msg) {
+    var div = document.createElement("div");
+    div.className = "msg";
+    div.textContent = msg;
+    document.getElementById("chat").appendChild(div);
+});
+</script>
+
+</body>
+</html>
